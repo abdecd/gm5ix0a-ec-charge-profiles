@@ -1,0 +1,35 @@
+# Firmware, vendor tools, and machine-specific dumps.
+# Local build inputs (stock firmware and vendor tools).
+/local/
+*.bin
+*.img
+*.IMG
+*.pkg
+*.efi
+*.EFI
+*.rom
+*.fd
+*.aml
+*.dsl
+*.dump
+*.csv
+firmware-check-*/
+USB_ROOT*/
+
+# Generated output, logs, and Python environments.
+out/
+dist/
+*.log
+ec-verify-live.txt
+*.egg-info/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.fwenv/
+
+# Editor / OS noise.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

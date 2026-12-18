@@ -1,0 +1,43 @@
+=== v4 patch offline verification (full, with stock firmware) ===
+patched EC size: 262144 SHA-256: 3a627ae099215b48c7b48526e6839dff33774a8f9e5e246d74b2fa9174505b0e
+stock EC SHA-256: cb4d245b2ac0ef423dfd1a9d877e46842f2c1733dd877898fb7e1081c8fca8e2
+stock-vs-patched differing bytes: 282 range: 0x1c704 .. 0x1c823
+rewrite region: 288 bytes (selector 131 + pad 103 + tail 43 + pad 11)
+C824 early-exit RET preserved: OK
+full image EC slice matches standalone EC: OK
+patched image SHA-256: 6ea870c0b76820b8bd326cda5e7473f2b91cac5b252c0d8b3093bc97bb72ade3 (matches expected)
+new code avoids 0xB5 (CJNE A,direct,rel); B4 is CJNE A,#imm,rel: OK
+
+Cycle-count derating still active (max mode, base 17800, 4 cells):
+  cycles=    0 -> step=  0 mV/cell, target=17800 mV OK
+  cycles=  149 -> step=  0 mV/cell, target=17800 mV OK
+  cycles=  150 -> step= 50 mV/cell, target=17600 mV OK
+  cycles=  249 -> step= 50 mV/cell, target=17600 mV OK
+  cycles=  250 -> step=100 mV/cell, target=17400 mV OK
+  cycles=  349 -> step=100 mV/cell, target=17400 mV OK
+  cycles=  350 -> step=150 mV/cell, target=17200 mV OK
+  cycles=  449 -> step=150 mV/cell, target=17200 mV OK
+  cycles=  450 -> step=200 mV/cell, target=17000 mV OK
+  cycles=  549 -> step=200 mV/cell, target=17000 mV OK
+  cycles=  550 -> step=250 mV/cell, target=16800 mV OK
+  cycles=  600 -> step=250 mV/cell, target=16800 mV OK
+  cycles=65535 -> step=250 mV/cell, target=16800 mV OK
+
+Self-test of mode targets at current low cycle count (cycles=3, base 17800, 4 cells):
+  mode=0x00 (max_capacity    ) -> 17800 mV OK
+  mode=0x10 (balanced        ) -> 17000 mV OK
+  mode=0x20 (stationary      ) -> 16200 mV OK
+  mode=0x30 (invalid_mode_0x30) -> 17800 mV OK
+
+Mode/cycle interaction (max(cycle_step, mode_step), non-additive):
+  max_capacity: 0:17800, 149:17800, 150:17600, 249:17600, 250:17400, 349:17400, 350:17200, 449:17200, 450:17000, 549:17000, 550:16800, 600:16800
+  balanced    : 0:17000, 149:17000, 150:17000, 249:17000, 250:17000, 349:17000, 350:17000, 449:17000, 450:17000, 549:17000, 550:16800, 600:16800
+  stationary  : 0:16200, 149:16200, 150:16200, 249:16200, 250:16200, 349:16200, 350:16200, 449:16200, 450:16200, 549:16200, 550:16200, 600:16200
+
+Other base voltages / cells sanity:
+  base=17600 cells=4 mode=0x20 -> 16000 mV (expected 16000)
+  base=17800 cells=4 mode=0x10 -> 17000 mV (expected 17000)
+  base=17800 cells=3 mode=0x10 -> 17200 mV (expected 17200)
+  base=400 cells=4 mode=0x20 -> 400 mV (expected 400)
+
+ALL V4 CHECKS PASSED

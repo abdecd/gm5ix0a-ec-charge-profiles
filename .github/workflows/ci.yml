@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (no firmware required)
+        run: python -m unittest discover -v
+      - name: Offline synthetic verification
+        run: python tools/verify_offline.py
+      - name: CLI smoke checks
+        run: |
+          python tools/patch_v4.py --help >/dev/null
+          python tools/verify_offline.py --help >/dev/null
+          python tools/ec_verify_live.py --help >/dev/null
+          python tools/disasm8051.py --help >/dev/null
+          python tools/build_ecflash_img.py --help >/dev/null

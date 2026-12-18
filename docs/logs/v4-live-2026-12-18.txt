@@ -1,0 +1,12 @@
+=== EC v3 live verification ===
+time: 2026-12-18 23:39:22
+initial profile: high_capacity
+initial EC: {"base_mv": 17800, "target_mv": 17800, "target_le_hex": "88 45", "mode_07a6": 0, "mode_bits": 0, "cycles": 3, "months_036c": 26, "months_039d": 26, "pow_source_0490": 7, "status_0497": 69}
+[high_capacity] tccd=high_capacity expected_mode=0x00 expected_target=17800mV | EC mode=0x00 bits=0x00 target=17800mV (raw 88 45) base=17800mV -> OK
+    full: {"base_mv": 17800, "target_mv": 17800, "target_le_hex": "88 45", "mode_07a6": 0, "mode_bits": 0, "cycles": 3, "months_036c": 26, "months_039d": 26, "pow_source_0490": 7, "status_0497": 69}
+[balanced] tccd=balanced expected_mode=0x10 expected_target=17000mV | EC mode=0x10 bits=0x01 target=17000mV (raw 68 42) base=17800mV -> OK
+    full: {"base_mv": 17800, "target_mv": 17000, "target_le_hex": "68 42", "mode_07a6": 16, "mode_bits": 1, "cycles": 3, "months_036c": 26, "months_039d": 26, "pow_source_0490": 7, "status_0497": 69}
+[stationary] tccd=stationary expected_mode=0x20 expected_target=16200mV | EC mode=0x20 bits=0x02 target=16200mV (raw 48 3f) base=17800mV -> OK
+    full: {"base_mv": 17800, "target_mv": 16200, "target_le_hex": "48 3f", "mode_07a6": 32, "mode_bits": 2, "cycles": 3, "months_036c": 26, "months_039d": 26, "pow_source_0490": 7, "status_0497": 69}
+[restored high_capacity] tccd=high_capacity EC mode=0x00 target=17800mV (raw 88 45)
+RESULT: ALL OK
