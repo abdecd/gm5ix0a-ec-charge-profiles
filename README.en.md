@@ -2,6 +2,13 @@
 
 [简体中文](README.md) | **English**
 
+This project stems from issues observed on a Mechrevo Yaoshi 15 Pro: the battery
+would not charge to full capacity, runtime was short, charging was capped at
+16.8 V despite very low cycle counts, and the three charging modes behaved
+identically. EC firmware reverse engineering traced these symptoms to three
+derating mechanisms — factory battery age, accumulated aging counter, and cycle
+count — commonly known as a battery charge limit.
+
 Unofficial research toolkit and patch source for the ITE EC firmware on the
 **Mechrevo Yaoshi 15 Pro / GM5IX0A (MRO13)** laptop.
 
