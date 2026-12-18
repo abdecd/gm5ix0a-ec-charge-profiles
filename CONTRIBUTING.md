@@ -4,9 +4,8 @@ Thanks for helping with the GM5IX0A / MRO13 EC-V14.6 patch research.
 
 ## Ground rules
 
-- Keep commits to source, tests, and documentation. Firmware images,
-  `.pkg`/`.IMG` files, `*.EFI` tools, and machine dumps are excluded by
-  `.gitignore`.
+- Keep commits to source, tests, and documentation; keep firmware images,
+  flash images, vendor tools, and machine dumps out of commits.
 - Keep firmware-specific assumptions explicit: EC version, 4S battery, base
   voltage, and CPU/EC file offsets.
 - Do not weaken the stock SHA-256 guard without strong evidence and tests.

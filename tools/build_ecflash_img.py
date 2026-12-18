@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the 16 MiB FAT16 ECFLASH_V4.IMG boot image from local inputs.
 
-Inputs default to the gitignored local/ directory:
+Inputs default to the local/ directory:
   local/stock/EC_ITE_EC-V14.6_stock.bin
   local/tools/IFUX64.EFI
   local/tools/BOOTX64.EFI

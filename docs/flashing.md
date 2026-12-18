@@ -53,7 +53,7 @@ python3 tools/verify_offline.py \
 
 ### 3.1 直接生成完整 ECFLASH_V4.IMG
 
-默认输入放在被忽略的 `local/`：
+默认输入放在 `local/`：
 
 ```text
 local/stock/EC_ITE_EC-V14.6_stock.bin
